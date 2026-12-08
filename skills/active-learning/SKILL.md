@@ -38,3 +38,14 @@ When one ledger method has succeeded at least 3 times across different tasks, or
 - New permissions, new spending, or a new external commitment always need the user's go-ahead, even mid-loop. Learning a method never authorizes using it beyond what the user asked.
 - Stop conditions the user set (attempt limits, site restrictions, "don't retry") survive every iteration of the loop. A new attempt is not a reset.
 - If a route fails twice the same way, change the approach or the environment (different browser, different source, different tool) instead of repeating it harder.
+
+## Browser routing when a site blocks you
+
+Bot walls are usually about the network, not the task. Route around them by changing environment, in this order:
+
+- **Turnstile / bot check fails repeatedly on the cloud browser** → move the task to the user's device browser (or their own Chrome via the Muse extension). Real-device signals pass checks that datacenter IPs fail. Form state does not migrate between browsers: carry the already-entered answers in the task brief and refill.
+- **Whole-domain 403 on the cloud browser** (error page, no solvable challenge) → same move: device browser. If only a read is needed, an official embed/read-only route on the same domain may work; never use unofficial mirrors for account actions.
+- **Login-bound work** (the site needs the user's signed-in session) → prefer the browser where the session already lives; a fresh browser costs a new sign-in and possibly a one-time code.
+- **A site refuses AI agents outright** → stop on that site, tell the user plainly, and offer the live browser for them to continue themselves, or an allowed alternative source.
+
+Record which route worked in the methods ledger with the exact failure signature (error text, vendor, what you tried), so the next similar block starts from the proven route instead of rediscovering it.
