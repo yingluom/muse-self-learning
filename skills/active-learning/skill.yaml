@@ -1,0 +1,5 @@
+name: active_learning
+title: Active learning when stuck
+description: When a task stalls, a route fails, or no known method fits, find and verify a working method instead of giving up or guessing, then record what worked so the next similar task starts from proven ground.
+category: Work and knowledge
+include_in_prompt: true
